@@ -1,12 +1,12 @@
 {
   "$schema": "https://schemas.sito-dev.com/project-config/v2/client.schema.json",
   "accessPolicy": {
-    "mfaMaxAgeSec": 300,
+    "mfaMaxAgeSec": 28800,
     "requireMfa": true
   },
   "clientId": "fanclub-operator",
   "clientType": "public",
-  "firstParty": false,
+  "firstParty": true,
   "key": "fanclub-operator",
   "name": "YOIN運営",
   "redirectUris": [

@@ -2,7 +2,7 @@
   "$schema": "https://schemas.sito-dev.com/project-config/v2/client.schema.json",
   "clientId": "fanclub-web",
   "clientType": "public",
-  "firstParty": false,
+  "firstParty": true,
   "key": "fanclub-web",
   "name": "YOIN CLUB",
   "redirectUris": [

@@ -145,7 +145,7 @@
         "message": "この操作は利用できません。",
         "status": 403
       },
-      "expr": "me.member_state = '2' AND ADD_HOURS(me.expires_at, 0) > NOW()",
+      "expr": "me.member_state = '2' AND NOT ISBLANK(me.expires_at) AND ADD_HOURS(me.expires_at, 0) > NOW()",
       "id": "require_active",
       "kind": "check"
     },

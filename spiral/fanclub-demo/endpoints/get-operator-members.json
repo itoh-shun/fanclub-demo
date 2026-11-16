@@ -75,7 +75,7 @@
       {
         "name": "active",
         "value": {
-          "expr": "row.member_state = '2' AND ADD_HOURS(row.expires_at, 0) > NOW()"
+          "expr": "row.member_state = '2' AND NOT ISBLANK(row.expires_at) AND ADD_HOURS(row.expires_at, 0) > NOW()"
         }
       },
       {
@@ -140,7 +140,7 @@
         "message": "この操作は利用できません。",
         "status": 403
       },
-      "expr": "me.member_state = '2' AND ADD_HOURS(me.expires_at, 0) > NOW()",
+      "expr": "me.member_state = '2' AND NOT ISBLANK(me.expires_at) AND ADD_HOURS(me.expires_at, 0) > NOW()",
       "id": "member_active",
       "kind": "check"
     },

@@ -83,7 +83,7 @@
         "message": "この操作は利用できません。",
         "status": 403
       },
-      "expr": "me.member_state = '2' AND ADD_HOURS(me.expires_at, 0) > NOW()",
+      "expr": "me.member_state = '2' AND NOT ISBLANK(me.expires_at) AND ADD_HOURS(me.expires_at, 0) > NOW()",
       "id": "member_active",
       "kind": "check"
     },
@@ -128,7 +128,7 @@
         "message": "この操作は利用できません。",
         "status": 403
       },
-      "expr": "article.pub_state = '2' AND ADD_HOURS(article.published_at, 0) <= NOW() AND recipient.role_code = 'member' AND recipient.member_state = '2' AND ADD_HOURS(recipient.expires_at, 0) > NOW() AND recipient.tier_level >= article.min_tier",
+      "expr": "article.pub_state = '2' AND ADD_HOURS(article.published_at, 0) <= NOW() AND recipient.role_code = 'member' AND recipient.member_state = '2' AND NOT ISBLANK(recipient.expires_at) AND ADD_HOURS(recipient.expires_at, 0) > NOW() AND recipient.tier_level >= article.min_tier",
       "id": "notify_allowed",
       "kind": "check"
     },

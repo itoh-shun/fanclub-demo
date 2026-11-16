@@ -58,7 +58,7 @@
       {
         "name": "active",
         "value": {
-          "expr": "me.member_state = '2' AND ADD_HOURS(me.expires_at, 0) > NOW()"
+          "expr": "me.member_state = '2' AND NOT ISBLANK(me.expires_at) AND ADD_HOURS(me.expires_at, 0) > NOW()"
         }
       }
     ],
